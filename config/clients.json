@@ -1,0 +1,30 @@
+{
+  "the_rent_hub": {
+    "client_name": "The Rent Hub",
+    "ad_account_meta": "act_777219734423044",
+    "customer_id_google": "",
+    "pixel_id": "",
+    "google_tag_id": "",
+    "report_recipients": ["sani@theadmiralmedia.com"],
+    "monthly_budget": {
+      "meta": 50000,
+      "google": 0,
+      "total": 50000
+    },
+    "target_kpis": {
+      "cpa": 500,
+      "roas": 3.0,
+      "ctr_meta": 1.5,
+      "ctr_google": 2.0
+    },
+    "campaign_objective": "OUTCOME_LEADS",
+    "competitors": [],
+    "industry": "real_estate",
+    "timezone": "Asia/Kolkata",
+    "report_schedule": {
+      "daily": true,
+      "weekly": "monday",
+      "monthly": 1
+    }
+  }
+}

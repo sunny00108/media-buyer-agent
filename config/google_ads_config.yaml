@@ -1,0 +1,98 @@
+# Google Ads API Configuration
+# Media Buyer Agent
+
+api_version: "v17"
+
+defaults:
+  campaign:
+    status: PAUSED
+    network_settings:
+      target_google_search: true
+      target_search_network: true
+      target_content_network: false
+      target_partner_search_network: false
+    device_bid_modifiers:
+      mobile: 0
+      desktop: 0
+      tablet: -0.20
+
+  ad_group:
+    status: ENABLED
+    type: SEARCH_STANDARD
+    starting_cpc_micros: 2000000  # $2.00
+
+  rsa:
+    status: PAUSED
+    min_headlines: 3
+    max_headlines: 15
+    min_descriptions: 2
+    max_descriptions: 4
+
+bid_strategy_progression:
+  phase_1:
+    conversions_threshold: 0
+    strategy: MAXIMIZE_CONVERSIONS
+    description: "No target CPA — let algorithm learn"
+  phase_2:
+    conversions_threshold: 30
+    strategy: MAXIMIZE_CONVERSIONS
+    target_cpa: true
+    description: "Add Target CPA after 30 conversions"
+  phase_3:
+    conversions_threshold: 100
+    strategy: TARGET_CPA
+    description: "Switch to Target CPA for stability"
+  phase_4:
+    conversions_threshold: 200
+    strategy: TARGET_ROAS
+    description: "Switch to Target ROAS for ecommerce"
+
+optimization_thresholds:
+  keyword_pause:
+    ctr_threshold: 0.005  # 0.5%
+    min_impressions: 1000
+  keyword_bid_increase:
+    cpa_vs_target: 0.80
+    limited_by_budget: true
+  keyword_bid_decrease:
+    cpa_vs_target: 1.50
+  quality_score_actions:
+    pause: 3
+    rewrite: 6
+    monitor: 8
+    aggressive_bid: 9
+
+negative_keyword_triggers:
+  max_clicks_no_conversion: 50
+  irrelevant_search_terms: true
+  common_negatives:
+    - "free"
+    - "DIY"
+    - "how to"
+    - "tutorial"
+    - "download"
+    - "crack"
+    - "torrent"
+    - "jobs"
+    - "career"
+
+utm_templates:
+  search: "utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_adgroup={adgroupid}&utm_keyword={keyword}&utm_matchtype={matchtype}&gclid={gclid}"
+  pmax: "utm_source=google&utm_medium=pmax&utm_campaign={campaignid}"
+  youtube: "utm_source=youtube&utm_medium=cpv&utm_campaign={campaignid}"
+  display: "utm_source=google&utm_medium=display&utm_campaign={campaignid}&utm_placement={placement}"
+
+reporting:
+  default_date_range: last_7_days
+  metrics:
+    - clicks
+    - impressions
+    - ctr
+    - average_cpc
+    - cost_micros
+    - conversions
+    - cost_per_conversion
+    - conversion_rate
+    - all_conversions_value
+    - search_impression_share
+    - search_top_impression_share

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-Command python3 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command py -ErrorAction SilentlyContinue)",
+      "PowerShell(py --version 2>&1)",
+      "PowerShell(py -3 --version 2>&1)",
+      "PowerShell(pip list 2>$null)",
+      "PowerShell(pip install reportlab -q)",
+      "PowerShell(python \"c:\\\\Users\\\\sani\\\\media-buyer-agent\\\\scripts\\\\generate_pdf_report.py\")",
+      "PowerShell(git -C \"c:\\\\Users\\\\sani\\\\media-buyer-agent\" init 2>&1)",
+      "PowerShell(git -C \"c:\\\\Users\\\\sani\\\\media-buyer-agent\" status 2>&1)"
+    ]
+  }
+}

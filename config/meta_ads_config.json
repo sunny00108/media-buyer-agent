@@ -1,0 +1,78 @@
+{
+  "api_version": "v19.0",
+  "defaults": {
+    "campaign": {
+      "status": "PAUSED",
+      "buying_type": "AUCTION",
+      "special_ad_categories": []
+    },
+    "adset": {
+      "billing_event": "IMPRESSIONS",
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "attribution_spec": [
+        {"event_type": "CLICK_THROUGH", "window_days": 7},
+        {"event_type": "VIEW_THROUGH", "window_days": 1}
+      ],
+      "targeting_defaults": {
+        "age_min": 25,
+        "age_max": 55,
+        "genders": [1, 2],
+        "geo_locations": {
+          "countries": ["US"],
+          "location_types": ["home", "recent"]
+        },
+        "device_platforms": ["mobile", "desktop"],
+        "publisher_platforms": ["facebook", "instagram", "audience_network"],
+        "facebook_positions": ["feed"],
+        "instagram_positions": ["stream", "reels"]
+      }
+    },
+    "ad": {
+      "status": "PAUSED"
+    }
+  },
+  "bid_strategy_progression": {
+    "phase_1": {
+      "conversions_threshold": 50,
+      "strategy": "LOWEST_COST_WITHOUT_CAP",
+      "description": "Learning phase — let algorithm find the best users"
+    },
+    "phase_2": {
+      "conversions_threshold": 200,
+      "strategy": "LOWEST_COST_WITH_BID_CAP",
+      "bid_cap_multiplier": 1.5,
+      "description": "Add bid cap at 1.5x current CPA"
+    },
+    "phase_3": {
+      "conversions_threshold": 200,
+      "strategy": "COST_CAP",
+      "description": "Set cost cap at target CPA"
+    }
+  },
+  "optimization_thresholds": {
+    "scale_up": {
+      "cpa_vs_target": 0.80,
+      "min_days": 3,
+      "budget_increase_pct": 20
+    },
+    "scale_down": {
+      "cpa_vs_target": 1.50,
+      "min_days": 3,
+      "budget_decrease_pct": 20
+    },
+    "pause": {
+      "cpa_vs_target": 2.00,
+      "min_days": 5
+    },
+    "creative_pause": {
+      "ctr_vs_avg_pct": 0.50,
+      "min_impressions": 5000
+    },
+    "frequency_alert": 4.0,
+    "frequency_critical": 6.0
+  },
+  "utm_templates": {
+    "meta": "utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_adset={{adset.name}}&utm_ad={{ad.name}}&utm_content={{creative.name}}",
+    "meta_static": "utm_source=facebook&utm_medium=paid_social&utm_campaign={campaign_name}&utm_adset={adset_name}&utm_ad={ad_name}"
+  }
+}
